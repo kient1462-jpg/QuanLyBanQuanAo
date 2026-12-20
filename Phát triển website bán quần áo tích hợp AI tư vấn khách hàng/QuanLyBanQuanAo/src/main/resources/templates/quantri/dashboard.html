@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/chung :: dau('Dashboard &amp; thống kê')}"></head>
+<body class="nen-quantri">
+<div class="khung-quantri">
+<aside th:replace="~{fragments/chung :: sidebar}"></aside>
+<main>
+<h3>Dashboard &amp; thống kê</h3>
+<div th:replace="~{fragments/chung :: thongbao}"></div>
+<form method="get" th:action="@{/quantri}" id="formLoc" class="khung mb-3">
+<div class="d-flex flex-wrap align-items-center gap-2">
+  <label class="fw-semibold small mb-0" for="locTu">Chọn khoảng ngày:</label>
+  <input type="date" name="tuNgay" id="locTu" class="form-control form-control-sm w-auto" th:value="${bc.loc().tuNgay()}"/>
+  <span class="small">đến</span>
+  <input type="date" name="denNgay" id="locDen" class="form-control form-control-sm w-auto" th:value="${bc.loc().denNgay()}"/>
+  <label class="fw-semibold small mb-0 ms-2" for="locNhom">Xem theo:</label>
+  <select name="nhom" id="locNhom" class="form-select form-select-sm w-auto">
+    <option value="ngay" th:selected="${bc.loc().nhom() == 'ngay'}">Ngày</option>
+    <option value="tuan" th:selected="${bc.loc().nhom() == 'tuan'}">Tuần</option>
+    <option value="thang" th:selected="${bc.loc().nhom() == 'thang'}">Tháng</option>
+    <option value="quy" th:selected="${bc.loc().nhom() == 'quy'}">Quý</option>
+    <option value="nam" th:selected="${bc.loc().nhom() == 'nam'}">Năm</option>
+  </select>
+  <button type="submit" class="btn btn-primary btn-sm">Lọc</button>
+  <span class="vr mx-1"></span>
+  <span class="small text-muted">Chọn nhanh:</span>
+  <button type="button" class="btn btn-outline-secondary btn-sm" data-nhanh="tuan">Tuần này</button>
+  <button type="button" class="btn btn-outline-secondary btn-sm" data-nhanh="thang">Tháng này</button>
+  <button type="button" class="btn btn-outline-secondary btn-sm" data-nhanh="quy">Quý này</button>
+  <button type="button" class="btn btn-outline-secondary btn-sm" data-nhanh="nam">Năm nay</button>
+</div></form>
+<div class="the-so">
+<div><small th:text="|Doanh thu ${bc.loc().moTa()}|"></small><b th:text="${@dinhDang.tien(bc.loc().tong())}"></b></div>
+<div><small>Số đơn đã giao trong kỳ</small><b th:text="${bc.loc().soDon()}"></b></div>
+<div><small>Giá trị trung bình / đơn</small><b th:text="${@dinhDang.tien(bc.loc().trungBinh())}"></b></div>
+<div><small>Tổng doanh thu (toàn thời gian)</small><b th:text="${@dinhDang.tien(bc.tongDoanhThu())}"></b></div>
+<div><small>Đơn chờ xác nhận</small><b th:text="${bc.donChoXacNhan()}"></b></div><div><small>Khách hàng</small><b th:text="${bc.soKhach()}"></b></div><div><small>Yêu cầu hỗ trợ mới</small><b th:text="${bc.hoTroMoi()}"></b></div></div>
+<div class="row g-3 mt-1"><div class="col-lg-8"><div class="khung"><h5 th:text="|Doanh thu ${bc.loc().moTa()} (đơn đã giao)|"></h5><canvas id="bdDoanhThu"></canvas></div></div><div class="col-lg-4"><div class="khung"><h5>Đơn theo trạng thái</h5><canvas id="bdTrangThai"></canvas></div></div></div>
+<div class="khung mt-3"><h5 th:text="|Chi tiết doanh thu ${bc.loc().moTa()}|"></h5>
+<div class="table-responsive"><table class="table table-sm"><thead><tr><th th:text="${bc.loc().donVi()}"></th><th>Số đơn</th><th>Doanh thu</th></tr></thead>
+<tbody><tr th:each="r : ${bc.loc().dong()}"><td th:text="${r.nhan()}"></td><td th:text="${r.soDon()}"></td><td th:text="${@dinhDang.tien(r.doanhThu())}"></td></tr></tbody>
+<tfoot><tr><th>Tổng</th><th th:text="${bc.loc().soDon()}"></th><th th:text="${@dinhDang.tien(bc.loc().tong())}"></th></tr></tfoot></table></div>
+<p class="small text-muted mb-0">Doanh thu tính theo ngày giao thành công của đơn hàng; đơn đã hủy hoặc trả hàng không được tính.</p></div>
+<div class="khung mt-3"><h5>Top sản phẩm bán chạy</h5><table class="table"><tr th:each="s : ${bc.banChay()}"><td th:text="${s.tenSanPham}"></td><td th:text="|${s.daBan} đã bán|"></td></tr></table></div>
+</main>
+</div>
+<th:block th:replace="~{fragments/chung :: scriptQuanTri}"></th:block>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script th:inline="javascript">
+const nhan = /*[[${bc.loc().nhan()}]]*/ [], tien = /*[[${bc.loc().tien()}]]*/ [], tt = /*[[${bc.theoTrangThai()}]]*/ {};
+new Chart(document.getElementById("bdDoanhThu"), {type: "bar", data: {labels: nhan, datasets: [{label: "Doanh thu (đ)", data: tien, backgroundColor: "#2f5d50"}]},
+  options: {plugins: {tooltip: {callbacks: {label: c => c.parsed.y.toLocaleString("vi-VN") + "đ"}}}, scales: {y: {beginAtZero: true, ticks: {callback: v => v.toLocaleString("vi-VN")}}}}});
+
+function dinhDangNgay(d) {
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+document.querySelectorAll("#formLoc [data-nhanh]").forEach(function (nut) {
+  nut.addEventListener("click", function () {
+    const h = new Date(), y = h.getFullYear(), mo = h.getMonth();
+    let tu, den, nhom;
+    switch (nut.dataset.nhanh) {
+      case "tuan": {
+        const lui = (h.getDay() + 6) % 7;
+        tu = new Date(y, mo, h.getDate() - lui); den = new Date(y, mo, h.getDate() - lui + 6); nhom = "ngay"; break;
+      }
+      case "thang": tu = new Date(y, mo, 1); den = new Date(y, mo + 1, 0); nhom = "ngay"; break;
+      case "quy": { const q = Math.floor(mo / 3) * 3; tu = new Date(y, q, 1); den = new Date(y, q + 3, 0); nhom = "thang"; break; }
+      default: tu = new Date(y, 0, 1); den = new Date(y, 11, 31); nhom = "thang";
+    }
+    document.getElementById("locTu").value = dinhDangNgay(tu);
+    document.getElementById("locDen").value = dinhDangNgay(den);
+    document.getElementById("locNhom").value = nhom;
+    document.getElementById("formLoc").submit();
+  });
+});
+new Chart(document.getElementById("bdTrangThai"), {type: "doughnut", data: {labels: Object.keys(tt), datasets: [{data: Object.values(tt), backgroundColor: ["#e9b44c","#3e7cc4","#7a5238","#8c8f94","#2f5d50","#b9343b","#e79bb0"]}]}});
+</script>
+</body>
+</html>

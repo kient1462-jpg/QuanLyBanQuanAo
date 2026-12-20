@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/chung :: dau('Quản lý đánh giá')}"></head>
+<body class="nen-quantri">
+<div class="khung-quantri">
+<aside th:replace="~{fragments/chung :: sidebar}"></aside>
+<main>
+<h3>Quản lý đánh giá</h3>
+<div th:replace="~{fragments/chung :: thongbao}"></div>
+<div class="khung table-responsive"><table class="table"><tr><th>Sản phẩm</th><th>Khách</th><th>Sao</th><th>Nội dung</th><th>Hiển thị</th><th></th></tr>
+<tr th:each="x : ${ds}"><td th:text="${x.sanPham.tenSanPham}"></td><td th:text="${x.nguoiDung.hoTen}"></td><td th:text="${x.soSao}"></td><td th:text="${x.noiDung}"></td><td th:text="${x.hienThi} ? &#39;Có&#39; : &#39;Đã ẩn&#39;"></td>
+<td class="d-flex gap-1"><form th:action="@{/quantri/danhgia/{i}/hienthi(i=${x.id})}" method="post"><button class="btn btn-sm btn-outline-dark" th:text="${x.hienThi} ? &#39;Ẩn&#39; : &#39;Hiện&#39;"></button></form><form th:action="@{/quantri/danhgia/{i}/xoa(i=${x.id})}" method="post" data-xacnhan="Xóa đánh giá?"><button class="btn btn-sm btn-outline-danger">Xóa</button></form></td></tr></table></div><p th:if="${ds.empty}">Chưa có đánh giá.</p>
+</main>
+</div>
+<th:block th:replace="~{fragments/chung :: scriptQuanTri}"></th:block>
+</body>
+</html>

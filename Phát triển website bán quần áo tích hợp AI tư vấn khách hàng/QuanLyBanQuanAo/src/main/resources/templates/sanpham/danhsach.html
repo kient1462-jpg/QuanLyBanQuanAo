@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/chung :: dau('Sản phẩm')}"></head>
+<body>
+<th:block th:replace="~{fragments/chung :: menu}"></th:block>
+<main class="container">
+<div th:replace="~{fragments/chung :: thongbao}"></div>
+<div class="row g-4">
+<aside class="col-lg-3">
+<form method="get" th:action="@{/sanpham}" th:object="${loc}" class="khung">
+  <label class="form-label">Từ khóa</label><input class="form-control mb-2" th:field="*{tuKhoa}"/>
+  <label class="form-label">Danh mục</label>
+  <select class="form-select mb-2" th:field="*{danhMuc}"><option value="">Tất cả</option><option th:each="d : ${menuDanhMuc}" th:value="${d.id}" th:text="${d.tenDanhMuc}"></option></select>
+  <label class="form-label">Giới tính</label>
+  <select class="form-select mb-2" th:field="*{gioiTinh}"><option value="">Tất cả</option><option value="NAM">Nam</option><option value="NU">Nữ</option></select>
+  <label class="form-label">Khoảng giá (đ)</label>
+  <div class="input-group mb-2"><input type="number" min="0" class="form-control" th:field="*{giaTu}" placeholder="Từ"/><input type="number" min="0" class="form-control" th:field="*{giaDen}" placeholder="Đến"/></div>
+  <label class="form-label">Màu sắc</label>
+  <select class="form-select mb-2" th:field="*{mau}"><option value="">Tất cả</option><option th:each="c : ${dsMau}" th:value="${c.id}" th:text="${c.tenMau}"></option></select>
+  <label class="form-label">Kích thước</label>
+  <select class="form-select mb-2" th:field="*{kichThuoc}"><option value="">Tất cả</option><option th:each="k : ${dsSize}" th:value="${k}" th:text="${k}"></option></select>
+  <label class="form-label">Sắp xếp</label>
+  <select class="form-select mb-3" th:field="*{sapXep}"><option value="moi">Mới nhất</option><option value="giatang">Giá tăng dần</option><option value="giagiam">Giá giảm dần</option><option value="banchay">Bán chạy</option></select>
+  <button class="btn btn-toi w-100">Lọc</button>
+  <a class="btn btn-link w-100" th:href="@{/sanpham}">Xóa bộ lọc</a>
+</form>
+</aside>
+<section class="col-lg-9">
+  <p th:text="|Tìm thấy ${trangSp.totalElements} sản phẩm|"></p>
+  <div class="luoi-sp"><th:block th:each="s : ${trangSp.content}"><div th:replace="~{fragments/chung :: theSp(${s})}"></div></th:block></div>
+  <p class="trong" th:if="${trangSp.empty}">Không có sản phẩm phù hợp. Hãy thử bỏ bớt điều kiện lọc.</p>
+  <ul class="pagination mt-4 flex-wrap" th:if="${trangSp.totalPages > 1}">
+    <li class="page-item" th:each="i : ${#numbers.sequence(0, trangSp.totalPages - 1)}" th:classappend="${i == trangSp.number} ? active">
+      <a class="page-link" th:href="@{/sanpham(trang=${i},tuKhoa=${loc.tuKhoa},danhMuc=${loc.danhMuc},gioiTinh=${loc.gioiTinh},giaTu=${loc.giaTu},giaDen=${loc.giaDen},mau=${loc.mau},kichThuoc=${loc.kichThuoc},sapXep=${loc.sapXep})}" th:text="${i + 1}"></a></li>
+  </ul>
+</section></div>
+</main>
+<th:block th:replace="~{fragments/chung :: chan}"></th:block>
+
+</body>
+</html>

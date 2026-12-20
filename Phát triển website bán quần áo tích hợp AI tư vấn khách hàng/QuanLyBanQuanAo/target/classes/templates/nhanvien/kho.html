@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/chung :: dau('Quản lý tồn kho')}"></head>
+<body class="nen-quantri">
+<div class="khung-quantri">
+<aside th:replace="~{fragments/chung :: sidebar}"></aside>
+<main>
+<h3>Quản lý tồn kho</h3>
+<div th:replace="~{fragments/chung :: thongbao}"></div>
+<div class="alert alert-warning" th:if="${!sapHet.empty}" th:text="|Có ${sapHet.size()} phân loại còn từ 3 sản phẩm trở xuống.|"></div>
+<form method="get" class="d-flex gap-2 mb-2"><input name="tuKhoa" th:value="${tuKhoa}" class="form-control" placeholder="Tên sản phẩm hoặc SKU"/><button class="btn btn-toi">Tìm</button></form>
+<div class="khung table-responsive"><table class="table align-middle"><tr><th>SKU</th><th>Sản phẩm</th><th>Màu/Size</th><th>Tồn</th><th>Nhập (+) / Xuất (-)</th></tr>
+<tr th:each="b : ${trangKho.content}" th:classappend="${b.soLuongTon <= 3} ? table-warning"><td th:text="${b.maSKU}"></td><td th:text="${b.sanPham.tenSanPham}"></td><td th:text="|${b.mauSac.tenMau} / ${b.kichThuoc.tenKichThuoc}|"></td><td th:text="${b.soLuongTon}"></td>
+<td><form th:action="@{/nhanvien/kho/{id}(id=${b.id})}" method="post" class="d-flex gap-1" data-xacnhan="Cập nhật tồn kho?"><input type="number" name="soLuong" class="form-control" style="width:90px" required/><input name="ghiChu" class="form-control" placeholder="Ghi chú"/><button class="btn btn-sm btn-toi">Lưu</button></form></td></tr></table></div>
+<div class="my-2"><a class="btn btn-sm btn-outline-dark" th:if="${trangKho.hasPrevious()}" th:href="@{/nhanvien/kho(trang=${trangKho.number-1},tuKhoa=${tuKhoa})}">← Trước</a> <span th:text="|Trang ${trangKho.number+1}/${trangKho.totalPages}|"></span> <a class="btn btn-sm btn-outline-dark" th:if="${trangKho.hasNext()}" th:href="@{/nhanvien/kho(trang=${trangKho.number+1},tuKhoa=${tuKhoa})}">Sau →</a></div>
+<h5>Lịch sử kho (50 giao dịch gần nhất)</h5><div class="khung table-responsive"><table class="table table-sm"><tr><th>Thời gian</th><th>SKU</th><th>Loại</th><th>Thay đổi</th><th>Tồn sau</th><th>Ghi chú</th></tr><tr th:each="l : ${lichSu}"><td th:text="${@dinhDang.ngay(l.ngayTao)}"></td><td th:text="${l.bienThe.maSKU}"></td><td th:text="${l.loaiGiaoDich}"></td><td th:text="${l.soLuongThayDoi}"></td><td th:text="${l.tonSauThayDoi}"></td><td th:text="${l.ghiChu}"></td></tr></table></div>
+</main>
+</div>
+<th:block th:replace="~{fragments/chung :: scriptQuanTri}"></th:block>
+
+</body>
+</html>

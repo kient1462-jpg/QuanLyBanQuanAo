@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/chung :: dau('Xử lý đổi trả')}"></head>
+<body class="nen-quantri">
+<div class="khung-quantri">
+<aside th:replace="~{fragments/chung :: sidebar}"></aside>
+<main>
+<h3>Xử lý đổi trả</h3>
+<div th:replace="~{fragments/chung :: thongbao}"></div>
+<div class="khung mb-2" th:each="y : ${ds}"><b th:text="|${y.donHang.maDon} · ${y.nguoiDung.hoTen} · ${y.loaiYeuCau == &#39;DOI&#39; ? &#39;Đổi hàng&#39; : &#39;Trả hàng&#39;} · ${y.trangThai.nhan}|"></b> <a th:href="@{/nhanvien/donhang/{id}(id=${y.donHang.id})}">Xem đơn</a><div th:text="${y.lyDo}"></div><div th:if="${y.phanHoi}" th:text="|Phản hồi: ${y.phanHoi}|"></div>
+<form th:if="${y.trangThai.name() == &#39;CHO_XU_LY&#39; or y.trangThai.name() == &#39;DA_DUYET&#39;}" th:action="@{/nhanvien/doitra/{id}(id=${y.id})}" method="post" class="d-flex flex-wrap gap-2 mt-2" data-xacnhan="Xác nhận xử lý yêu cầu?"><input name="phanHoi" class="form-control w-50" maxlength="1000" placeholder="Phản hồi cho khách"/>
+<th:block th:if="${y.trangThai.name() == &#39;CHO_XU_LY&#39;}"><button name="moi" value="DA_DUYET" class="btn btn-success">Duyệt</button><button name="moi" value="TU_CHOI" class="btn btn-outline-danger">Từ chối</button></th:block>
+<button th:if="${y.trangThai.name() == &#39;DA_DUYET&#39;}" name="moi" value="HOAN_TAT" class="btn btn-toi">Đã nhận hàng - Hoàn tất</button></form></div><p th:if="${ds.empty}">Chưa có yêu cầu đổi trả.</p>
+<p class="text-muted">Trả hàng: khi hoàn tất, hệ thống tự cộng kho và chuyển thanh toán sang chờ hoàn tiền. Đổi hàng: nhân viên tự xuất/nhập kho ở mục Tồn kho.</p>
+</main>
+</div>
+<th:block th:replace="~{fragments/chung :: scriptQuanTri}"></th:block>
+
+</body>
+</html>

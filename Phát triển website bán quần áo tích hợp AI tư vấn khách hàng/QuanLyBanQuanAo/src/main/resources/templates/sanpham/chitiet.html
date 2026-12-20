@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/chung :: dau('Chi tiết sản phẩm')}"></head>
+<body>
+<th:block th:replace="~{fragments/chung :: menu}"></th:block>
+<main class="container">
+<div th:replace="~{fragments/chung :: thongbao}"></div>
+<input type="hidden" id="spHienTai" th:value="${sp.id}"/>
+<div class="row g-4">
+  <div class="col-md-6">
+    <img id="anhLon" class="anh-lon" th:src="@{${sp.anhChinh}}" th:alt="${sp.tenSanPham}"/>
+    <div class="anh-nho"><img th:each="a : ${sp.hinhAnh}" th:src="@{${a.duongDan}}" alt="Ảnh sản phẩm" onclick="document.getElementById(&#39;anhLon&#39;).src=this.src"/></div>
+  </div>
+  <div class="col-md-6">
+    <small th:text="|${sp.danhMuc.tenDanhMuc} · ${sp.thuongHieu.tenThuongHieu}|"></small>
+    <h2 class="mt-1" th:text="${sp.tenSanPham}"></h2>
+    <p><span th:if="${!dsDanhGia.empty}" th:text="|★ ${#numbers.formatDecimal(saoTb,1,1)} (${dsDanhGia.size()} đánh giá) · |"></span><span th:text="|Đã bán ${sp.daBan}|"></span></p>
+    <p><span class="gia gia-lon" th:text="${@dinhDang.tien(sp.giaThucTe)}"></span> <del th:if="${sp.giaKhuyenMai != null}" th:text="${@dinhDang.tien(sp.giaBan)}"></del></p>
+    <p th:text="${sp.moTa}"></p>
+    <p><b>Màu sắc</b></p>
+    <div id="chonMau" class="lua-chon"><button type="button" th:each="c : ${dsMau}" th:attr="data-id=${c.id}"><span class="cham" th:style="|background:${c.maHex}|"></span><span th:text="${c.tenMau}"></span></button></div>
+    <p class="mt-3"><b>Kích thước</b></p>
+    <div id="chonSize" class="lua-chon"><button type="button" th:each="k : ${bangSize}" th:attr="data-size=${k.tenKichThuoc}" th:text="${k.tenKichThuoc}"></button></div>
+    <p id="tonKho" class="mt-2">Chọn màu và kích thước</p>
+    <label>Số lượng <input type="number" id="soLuong" value="1" min="1" max="20" class="form-control d-inline-block" style="width:90px"/></label>
+    <div class="d-flex flex-wrap gap-2 mt-3">
+      <form th:action="@{/giohang/them}" method="post" class="formMua" sec:authorize="isAuthenticated()">
+        <input type="hidden" name="bienTheId"/><input type="hidden" name="soLuong"/><button class="btn btn-outline-dark">Thêm vào giỏ</button>
+      </form>
+      <a sec:authorize="isAnonymous()" class="btn btn-outline-dark" th:href="@{/dangnhap}">Đăng nhập để thêm vào giỏ</a>
+      <form th:action="@{/dathang}" method="get" class="formMua">
+        <input type="hidden" name="bienTheId"/><input type="hidden" name="soLuong"/><button class="btn btn-toi" sec:authorize="isAuthenticated()">Mua ngay</button><button class="btn btn-toi" sec:authorize="isAnonymous()">Đặt hàng nhanh</button>
+      </form>
+    </div>
+    <details class="mt-4"><summary>Bảng size (cm / kg)</summary>
+      <div class="table-responsive"><table class="table table-sm"><tr><th>Size</th><th>Cao</th><th>Nặng</th><th>Ngực</th><th>Eo</th><th>Mông</th></tr>
+      <tr th:each="k : ${bangSize}"><td th:text="${k.tenKichThuoc}"></td><td th:text="|${k.chieuCaoTu}-${k.chieuCaoDen}|"></td><td th:text="|${k.canNangTu}-${k.canNangDen}|"></td><td th:text="${k.vongNguc}"></td><td th:text="${k.vongEo}"></td><td th:text="${k.vongMong}"></td></tr></table></div>
+    </details>
+  </div>
+</div>
+<h3 class="mt-5">Đánh giá</h3>
+<form th:if="${duocDanhGia}" th:action="@{/danhgia/{id}(id=${sp.id})}" method="post" class="khung mb-3">
+  <select name="soSao" class="form-select mb-2" aria-label="Số sao"><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select>
+  <textarea name="noiDung" maxlength="1000" class="form-control mb-2" placeholder="Cảm nhận của bạn"></textarea><button class="btn btn-toi">Gửi đánh giá</button>
+</form>
+<div class="khung mb-2" th:each="d : ${dsDanhGia}"><b th:text="${d.nguoiDung.hoTen}"></b> — <span th:text="|${d.soSao}/5 ★|"></span><div th:text="${d.noiDung}"></div><small th:text="${@dinhDang.ngay(d.ngayTao)}"></small></div>
+<p th:if="${dsDanhGia.empty}">Chưa có đánh giá. Khách đã nhận hàng có thể đánh giá sản phẩm.</p>
+</main>
+<th:block th:replace="~{fragments/chung :: chan}"></th:block>
+<script th:inline="javascript">window.BIEN_THE = /*[[${dsBienThe}]]*/ [];</script>
+<script th:src="@{/js/sanpham.js}"></script>
+</body>
+</html>

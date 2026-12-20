@@ -1,0 +1,90 @@
+:root{--chinh:#2f5d50;--dam:#1d2b27;--nhan:#c8553d;--nen:#f6f7f5}
+body{background:var(--nen);color:#222;font-family:system-ui,"Segoe UI",Roboto,sans-serif}
+a{color:var(--chinh);text-decoration:none}
+h2{margin:32px 0 16px;font-weight:700}
+.thanh-menu{background:#fff;border-bottom:1px solid #e3e6e2}
+.logo{font-weight:800;font-size:1.4rem;color:var(--dam);letter-spacing:.5px}
+.logo span{color:var(--nhan);font-weight:400;margin-left:4px}
+.btn-toi{background:var(--chinh);color:#fff;border:none}
+.btn-toi:hover{background:var(--dam);color:#fff}
+.banner{display:flex;align-items:center;justify-content:space-between;gap:24px;background:linear-gradient(120deg,var(--dam),var(--chinh));color:#fff;border-radius:18px;padding:48px}
+.banner h1{font-weight:800}
+.banner img{width:280px;max-width:35%;border-radius:16px}
+.danh-muc{display:flex;flex-wrap:wrap;gap:12px}
+.danh-muc a{background:#fff;border:1px solid #dfe3de;border-radius:40px;padding:12px 24px;font-weight:600}
+.danh-muc a:hover{background:var(--chinh);color:#fff}
+.luoi-sp{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px}
+.the-sp{background:#fff;border-radius:12px;overflow:hidden;padding-bottom:12px;transition:box-shadow .2s}
+.the-sp:hover{box-shadow:0 8px 24px rgba(0,0,0,.1)}
+.the-sp a{color:inherit;display:block}
+.the-sp .ten,.the-sp a>div:last-child{padding:6px 12px 0}
+.khung-anh{position:relative}
+.khung-anh img{width:100%;aspect-ratio:1;object-fit:cover}
+.nhan-giam{position:absolute;top:10px;left:10px;background:var(--nhan);color:#fff;font-size:.75rem;padding:3px 8px;border-radius:6px}
+.gia{color:var(--nhan);font-weight:700}
+.gia-lon{font-size:1.8rem}
+del{color:#888;font-size:.9rem;margin-left:6px}
+.khung{background:#fff;border:1px solid #e3e6e2;border-radius:12px;padding:18px}
+.hop-nho{max-width:480px;margin:40px auto}
+.trong{text-align:center;padding:40px;color:#666}
+.anh-lon{width:100%;border-radius:14px;aspect-ratio:1;object-fit:cover;background:#fff}
+.anh-nho{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.anh-nho img{width:76px;height:76px;object-fit:cover;border-radius:8px;cursor:pointer;border:1px solid #ddd}
+.lua-chon{display:flex;flex-wrap:wrap;gap:8px}
+.lua-chon button{border:1px solid #ccc;background:#fff;border-radius:8px;padding:6px 14px}
+.lua-chon button.chon{border:2px solid var(--chinh);font-weight:700}
+.lua-chon button:disabled{opacity:.35;text-decoration:line-through}
+.cham{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid #999;margin-right:6px;vertical-align:-2px}
+.anh-bang{width:60px;height:60px;object-fit:cover;border-radius:6px}
+.anh-qt{width:120px;height:120px;object-fit:cover;border-radius:8px}
+.chua-doc{border-left:5px solid var(--nhan)}
+.chan-trang{background:var(--dam);color:#cfd8d4;padding:36px 0 90px;margin-top:56px}
+.chan-trang a{color:#fff}
+.giu-dong{white-space:pre-line}
+
+.khung-quantri{display:flex;min-height:100vh}
+.sidebar{width:260px;flex-shrink:0;background:var(--dam);color:#fff;padding:20px 14px}
+.sidebar a{display:block;color:#d7e0dc;padding:8px 10px;border-radius:8px}
+.sidebar a:hover{background:var(--chinh);color:#fff}
+.sidebar h6{margin:18px 10px 6px;color:#8fa59c;font-size:.75rem;text-transform:uppercase}
+.khung-quantri main{flex:1;padding:24px;min-width:0}
+.the-so{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.the-so div{background:#fff;border-radius:12px;padding:16px;border-top:4px solid var(--chinh)}
+.the-so b{display:block;font-size:1.5rem}
+.hoi-thoai{max-height:460px;overflow-y:auto}
+.hoi-thoai .tin{background:#f0f2ef;border-radius:10px;padding:8px 12px;margin-bottom:8px;max-width:80%}
+.hoi-thoai .tin.NHANVIEN{margin-left:auto;background:#dcebe4}
+
+#nutChat{position:fixed;right:20px;bottom:20px;z-index:1040;background:var(--nhan);color:#fff;border:none;border-radius:40px;padding:14px 22px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+#khungChat{position:fixed;right:20px;bottom:84px;z-index:1041;width:380px;max-width:calc(100vw - 24px);height:600px;max-height:calc(100vh - 110px);background:#fff;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.28);display:flex;flex-direction:column;overflow:hidden}
+#khungChat[hidden],#khungChat [hidden]{display:none!important}
+#khungChat header{background:var(--dam);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+#khungChat header small{display:block;color:#a9c0b6}
+#khungChat header button{background:none;border:none;color:#fff;font-size:1.1rem;margin-left:8px}
+#chatTin{flex:1;overflow-y:auto;padding:12px;background:var(--nen)}
+.bong{max-width:86%;padding:9px 13px;border-radius:14px;margin-bottom:8px;white-space:pre-line;overflow-wrap:anywhere;background:#fff;border:1px solid #e3e6e2}
+.bong.KHACH{margin-left:auto;background:var(--chinh);color:#fff;border:none}
+.bong.NHANVIEN{background:#fff4dc}
+.bong.HETHONG{margin:0 auto 8px;background:#e9ece8;font-size:.85rem;text-align:center}
+.chat-sp{display:flex;gap:10px;background:#fff;border:1px solid #ddd;border-radius:10px;padding:8px;margin-bottom:8px;color:inherit}
+.chat-sp img{width:62px;height:62px;object-fit:cover;border-radius:6px}
+#chatDangGo{padding:6px 14px;font-style:italic;color:#666;background:var(--nen)}
+.chat-goiy{display:flex;gap:6px;overflow-x:auto;padding:6px 10px;flex-shrink:0}
+.chat-goiy button{white-space:nowrap;border:1px solid #ccd3ce;background:#fff;border-radius:20px;font-size:.8rem;padding:4px 10px}
+#formChat{display:flex;gap:6px;padding:10px;border-top:1px solid #eee}
+#formChat input{flex:1;min-width:0;border:1px solid #ccc;border-radius:8px;padding:6px 10px}
+#formChat button[type=button]{border:1px solid #ddd;background:#fff;border-radius:8px}
+#formSize,#formAnh{padding:10px;border-top:1px solid #eee;display:flex;flex-direction:column;gap:8px}
+#formSize .luoi{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#formSize input,#formSize select,#formAnh select{border:1px solid #ccc;border-radius:6px;padding:5px 8px;min-width:0}
+
+@media (max-width:768px){
+  .banner{flex-direction:column;padding:26px}
+  .banner img{display:none}
+  .khung-quantri{flex-direction:column}
+  .sidebar{width:100%}
+  .luoi-sp{grid-template-columns:repeat(2,1fr);gap:10px}
+}
+
+.anh-qr{max-width:260px;width:100%;height:auto;border:1px solid #e3e6e2;border-radius:8px;margin:8px 0;background:#fff}
+.anh-chung-tu{max-width:100%;max-height:360px;border:1px solid #e3e6e2;border-radius:8px}

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/chung :: dau('Trang chủ')}"></head>
+<body>
+<th:block th:replace="~{fragments/chung :: menu}"></th:block>
+<main class="container">
+<div th:replace="~{fragments/chung :: thongbao}"></div>
+<div class="alert alert-info" th:if="${param.dadangxuat}">Bạn đã đăng xuất.</div>
+<section class="banner">
+  <div>
+    <h1>Mặc đẹp mỗi ngày,<br/>không lo chọn sai size</h1>
+    <p>Nhập chiều cao, cân nặng hoặc gửi ảnh món đồ bạn thích. Trợ lý AI sẽ tìm trong kho của shop.</p>
+    <a class="btn btn-light btn-lg" th:href="@{/sanpham}">Mua sắm ngay</a>
+    <button type="button" class="btn btn-outline-light btn-lg" onclick="document.getElementById(&#39;nutChat&#39;).click()">Hỏi trợ lý AI</button>
+  </div>
+  <img th:src="@{/images/sanpham/sp17_2.png}" alt="Áo blazer"/>
+</section>
+<h2>Danh mục</h2>
+<div class="danh-muc"><a th:each="d : ${menuDanhMuc}" th:href="@{/sanpham(danhMuc=${d.id})}" th:text="${d.tenDanhMuc}"></a></div>
+<h2>Sản phẩm nổi bật</h2>
+<div class="luoi-sp"><th:block th:each="s : ${noiBat}"><div th:replace="~{fragments/chung :: theSp(${s})}"></div></th:block></div>
+<h2>Sản phẩm mới</h2>
+<div class="luoi-sp"><th:block th:each="s : ${moiNhat}"><div th:replace="~{fragments/chung :: theSp(${s})}"></div></th:block></div>
+<h2>Bán chạy</h2>
+<div class="luoi-sp"><th:block th:each="s : ${banChay}"><div th:replace="~{fragments/chung :: theSp(${s})}"></div></th:block></div>
+</main>
+<th:block th:replace="~{fragments/chung :: chan}"></th:block>
+
+</body>
+</html>

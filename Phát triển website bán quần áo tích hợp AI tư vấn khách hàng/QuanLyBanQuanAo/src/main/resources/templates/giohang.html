@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/chung :: dau('Giỏ hàng')}"></head>
+<body>
+<th:block th:replace="~{fragments/chung :: menu}"></th:block>
+<main class="container">
+<div th:replace="~{fragments/chung :: thongbao}"></div>
+<h2>Giỏ hàng</h2>
+<p class="trong" th:if="${ds.empty}">Giỏ hàng đang trống. <a th:href="@{/sanpham}">Chọn sản phẩm</a></p>
+<div th:unless="${ds.empty}">
+<div class="table-responsive"><table class="table align-middle">
+<tr><th></th><th>Sản phẩm</th><th>Đơn giá</th><th>Số lượng</th><th>Thành tiền</th><th></th></tr>
+<tr th:each="c : ${ds}">
+ <td><img class="anh-bang" th:src="@{${c.bienThe.sanPham.anhChinh}}" alt=""/></td>
+ <td><a th:href="@{/sanpham/{id}(id=${c.bienThe.sanPham.id})}" th:text="${c.bienThe.sanPham.tenSanPham}"></a><br/><small th:text="|${c.bienThe.mauSac.tenMau} / ${c.bienThe.kichThuoc.tenKichThuoc} (còn ${c.bienThe.soLuongTon})|"></small></td>
+ <td th:text="${@dinhDang.tien(c.bienThe.sanPham.giaThucTe)}"></td>
+ <td><form th:action="@{/giohang/{id}/capnhat(id=${c.id})}" method="post" class="d-flex gap-1"><input type="number" name="soLuong" min="1" max="20" th:value="${c.soLuong}" class="form-control" style="width:80px"/><button class="btn btn-sm btn-outline-dark">Lưu</button></form></td>
+ <td th:text="${@dinhDang.tien(c.thanhTien)}"></td>
+ <td><form th:action="@{/giohang/{id}/xoa(id=${c.id})}" method="post" data-xacnhan="Xóa sản phẩm này khỏi giỏ?"><button class="btn btn-sm btn-outline-danger">Xóa</button></form></td>
+</tr></table></div>
+<div class="text-end"><p>Tiền hàng: <b th:text="${@dinhDang.tien(tong)}"></b></p><p>Phí vận chuyển dự kiến: <span th:text="${@dinhDang.tien(phiShip)}"></span></p><a class="btn btn-toi btn-lg" th:href="@{/dathang}">Đặt hàng</a></div></div>
+</main>
+<th:block th:replace="~{fragments/chung :: chan}"></th:block>
+
+</body>
+</html>

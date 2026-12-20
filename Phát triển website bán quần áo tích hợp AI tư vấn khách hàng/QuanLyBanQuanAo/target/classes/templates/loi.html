@@ -1,0 +1,5 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/chung :: dau('Thông báo')}"></head>
+<body><div class="hop-nho khung text-center mt-5"><h3>Rất tiếc!</h3><p th:text="${thongBaoLoi}">Đã có lỗi.</p><a class="btn btn-toi" th:href="@{/}">Về trang chủ</a></div></body>
+</html>

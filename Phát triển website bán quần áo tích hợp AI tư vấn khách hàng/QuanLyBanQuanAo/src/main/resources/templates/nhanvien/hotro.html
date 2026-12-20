@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/chung :: dau('Hội thoại AI chuyển tiếp')}"></head>
+<body class="nen-quantri">
+<div class="khung-quantri">
+<aside th:replace="~{fragments/chung :: sidebar}"></aside>
+<main>
+<h3>Hội thoại AI chuyển tiếp</h3>
+<div th:replace="~{fragments/chung :: thongbao}"></div>
+<div class="khung table-responsive"><table class="table"><tr><th>#</th><th>Khách</th><th>Ưu tiên</th><th>Tóm tắt</th><th>Trạng thái</th><th>Nhân viên</th><th></th></tr>
+<tr th:each="y : ${ds}"><td th:text="${y.id}"></td><td th:text="${y.phien.nguoiDung != null ? y.phien.nguoiDung.hoTen : &#39;Khách vãng lai&#39;}"></td><td th:text="${y.mucDoUuTien}"></td><td th:text="${#strings.abbreviate(y.tomTat,150)}"></td><td th:text="${y.trangThai.nhan}"></td><td th:text="${y.nhanVien?.hoTen}"></td><td><a th:href="@{/nhanvien/hotro/{id}(id=${y.id})}">Mở</a></td></tr></table></div><p th:if="${ds.empty}">Chưa có yêu cầu hỗ trợ.</p>
+</main>
+</div>
+<th:block th:replace="~{fragments/chung :: scriptQuanTri}"></th:block>
+
+</body>
+</html>

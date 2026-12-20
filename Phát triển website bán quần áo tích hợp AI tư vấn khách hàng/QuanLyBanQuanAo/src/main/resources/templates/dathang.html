@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/chung :: dau('Đặt hàng')}"></head>
+<body>
+<th:block th:replace="~{fragments/chung :: menu}"></th:block>
+<main class="container">
+<div th:replace="~{fragments/chung :: thongbao}"></div>
+<h2>Thông tin đặt hàng</h2><div class="row g-4">
+<form class="col-lg-7" th:action="@{/dathang}" th:object="${don}" method="post" data-xacnhan="Xác nhận đặt hàng?" data-chonglap="1">
+<input type="hidden" th:field="*{bienTheId}"/><input type="hidden" th:field="*{soLuong}"/>
+<div th:if="${!dsDiaChi.empty}"><label class="form-label">Chọn địa chỉ đã lưu</label>
+<select id="chonDiaChi" class="form-select mb-2"><option value="">-- Chọn --</option><option th:each="a : ${dsDiaChi}" th:attr="data-nguoi=${a.nguoiNhan},data-sdt=${a.soDienThoai},data-diachi=${a.dayDu}" th:text="|${a.nguoiNhan} - ${a.dayDu}|">.</option></select></div>
+<label class="form-label">Người nhận</label><input type="text" class="form-control" th:field="*{nguoiNhan}"/><div class="text-danger mb-2 small" th:errors="*{nguoiNhan}"></div>
+<label class="form-label">Số điện thoại</label><input type="text" class="form-control" th:field="*{soDienThoai}"/><div class="text-danger mb-2 small" th:errors="*{soDienThoai}"></div>
+<label class="form-label">Email (không bắt buộc)</label><input type="email" class="form-control" th:field="*{email}"/><div class="text-danger mb-2 small" th:errors="*{email}"></div>
+<label class="form-label">Địa chỉ giao hàng</label><input type="text" class="form-control" th:field="*{diaChiGiao}"/><div class="text-danger mb-2 small" th:errors="*{diaChiGiao}"></div>
+<label class="form-label">Ghi chú</label><input type="text" class="form-control" th:field="*{ghiChu}"/><div class="text-danger mb-2 small" th:errors="*{ghiChu}"></div>
+<div sec:authorize="isAuthenticated()"><label class="form-label">Mã giảm giá (mức giảm được tính khi đặt hàng)</label><input type="text" class="form-control" th:field="*{maGiamGia}"/><div class="text-danger mb-2 small" th:errors="*{maGiamGia}"></div></div>
+<label class="form-label">Thanh toán</label>
+<select class="form-select mb-3" th:field="*{phuongThuc}"><option value="COD">Thanh toán khi nhận hàng (COD)</option><option value="CHUYEN_KHOAN">Chuyển khoản ngân hàng</option></select>
+<div id="khungQR" hidden>
+<div th:replace="~{fragments/thanhtoan :: khungQR(null, null)}"></div>
+<p class="small text-muted">Bạn có thể chuyển khoản trước hoặc sau khi bấm Đặt hàng. Số tiền chính xác (đã trừ mã giảm giá nếu có) và mã đơn hiển thị ở bước tiếp theo, tại đó bạn gửi ảnh chuyển khoản để shop xác nhận.</p>
+</div>
+<button class="btn btn-toi btn-lg w-100">Đặt hàng</button></form>
+<div class="col-lg-5"><div class="khung">
+<div th:each="d : ${dong}" class="d-flex justify-content-between border-bottom py-2"><div><b th:text="${d.ten()}"></b><br/><small th:text="|${d.phanLoai()} × ${d.soLuong()}|"></small></div><span th:text="${@dinhDang.tien(d.thanhTien())}"></span></div>
+<p class="mt-3">Tiền hàng: <b th:text="${@dinhDang.tien(tienHang)}"></b></p><p>Phí vận chuyển: <b th:text="${@dinhDang.tien(phiShip)}"></b></p>
+<p>Tạm tính (chưa trừ mã giảm): <b class="gia" th:text="${@dinhDang.tien(tienHang.add(phiShip))}"></b></p></div></div></div>
+</main>
+<th:block th:replace="~{fragments/chung :: chan}"></th:block>
+
+</body>
+</html>

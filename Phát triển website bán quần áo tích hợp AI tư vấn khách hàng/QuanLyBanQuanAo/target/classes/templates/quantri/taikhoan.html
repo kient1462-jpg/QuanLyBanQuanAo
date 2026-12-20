@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/chung :: dau('Quản lý tài khoản')}"></head>
+<body class="nen-quantri">
+<div class="khung-quantri">
+<aside th:replace="~{fragments/chung :: sidebar}"></aside>
+<main>
+<h3>Quản lý tài khoản</h3>
+<div th:replace="~{fragments/chung :: thongbao}"></div>
+<form class="khung row g-2 mb-3" th:action="@{/quantri/taikhoan}" method="post"><div class="col-md-2"><input class="form-control" name="hoTen" placeholder="Họ tên" required/></div><div class="col-md-3"><input type="email" class="form-control" name="email" placeholder="Email" required/></div><div class="col-md-2"><input class="form-control" name="soDienThoai" placeholder="SĐT"/></div><div class="col-md-2"><input type="password" class="form-control" name="matKhau" minlength="8" placeholder="Mật khẩu" required autocomplete="new-password"/></div><div class="col-md-2"><select class="form-select" name="vaiTro" aria-label="Vai trò"><option value="NHANVIEN">Nhân viên</option><option value="KHACHHANG">Khách hàng</option><option value="ADMIN">Admin</option></select></div><div class="col-md-1"><button class="btn btn-toi">Thêm</button></div></form>
+<div class="khung mb-2" th:each="n : ${ds}"><b th:text="|${n.hoTen} · ${n.email} · ${n.soDienThoai ?: &#39;&#39;}|"></b>
+<form th:action="@{/quantri/taikhoan/{id}(id=${n.id})}" method="post" class="d-flex flex-wrap gap-3 align-items-center mt-2" data-xacnhan="Cập nhật tài khoản này?">
+<select name="vaiTro" class="form-select w-auto" aria-label="Vai trò"><option th:each="v : ${ {&#39;ADMIN&#39;,&#39;NHANVIEN&#39;,&#39;KHACHHANG&#39;} }" th:value="${v}" th:text="${v}" th:selected="${v == n.vaiTro.maVaiTro}"></option></select>
+<label><input type="checkbox" name="hoatDong" value="true" th:checked="${n.hoatDong}"/> Hoạt động</label><label><input type="checkbox" name="quanLyKhachHang" value="true" th:checked="${n.quanLyKhachHang}"/> NV quản lý khách</label>
+<input type="password" name="matKhauMoi" class="form-control w-auto" placeholder="Mật khẩu mới (nếu đổi)" autocomplete="new-password"/><button class="btn btn-sm btn-toi">Lưu</button></form></div>
+<p class="text-muted">Để giữ lịch sử đơn hàng, tài khoản được khóa thay vì xóa.</p>
+</main>
+</div>
+<th:block th:replace="~{fragments/chung :: scriptQuanTri}"></th:block>
+
+</body>
+</html>

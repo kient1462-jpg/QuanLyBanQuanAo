@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/chung :: dau('Quản lý khuyến mãi')}"></head>
+<body class="nen-quantri">
+<div class="khung-quantri">
+<aside th:replace="~{fragments/chung :: sidebar}"></aside>
+<main>
+<h3>Quản lý khuyến mãi</h3>
+<div th:replace="~{fragments/chung :: thongbao}"></div>
+<form class="khung mb-3" th:action="@{/quantri/khuyenmai}" th:object="${km}" method="post">
+<h5 th:text="*{id == null} ? &#39;Thêm mã giảm giá&#39; : &#39;Sửa mã giảm giá&#39;"></h5><input type="hidden" th:field="*{id}"/>
+<div class="row g-2">
+<div class="col-md-3"><label>Mã</label><input class="form-control" th:field="*{maCode}" required maxlength="30"/></div>
+<div class="col-md-9"><label>Mô tả</label><input class="form-control" th:field="*{moTa}" maxlength="300"/></div>
+<div class="col-md-3"><label>Loại giảm</label><select class="form-select" th:field="*{loaiGiam}"><option value="PHANTRAM">Phần trăm</option><option value="SOTIEN">Số tiền</option></select></div>
+<div class="col-md-3"><label>Giá trị</label><input type="number" min="1" class="form-control" th:field="*{giaTri}" required/></div>
+<div class="col-md-3"><label>Giảm tối đa (đ)</label><input type="number" min="0" class="form-control" th:field="*{giamToiDa}"/></div>
+<div class="col-md-3"><label>Đơn tối thiểu (đ)</label><input type="number" min="0" class="form-control" th:field="*{donToiThieu}" required/></div>
+<div class="col-md-3"><label>Số lượt</label><input type="number" min="0" class="form-control" th:field="*{soLuong}" required/></div>
+<div class="col-md-3"><label>Bắt đầu</label><input type="datetime-local" class="form-control" th:field="*{ngayBatDau}" required/></div>
+<div class="col-md-3"><label>Kết thúc</label><input type="datetime-local" class="form-control" th:field="*{ngayKetThuc}" required/></div>
+<div class="col-md-3 pt-4"><label><input type="checkbox" th:field="*{hoatDong}"/> Đang áp dụng</label></div></div>
+<button class="btn btn-toi mt-2">Lưu</button> <a class="btn btn-link mt-2" th:href="@{/quantri/khuyenmai}">Làm mới</a></form>
+<div class="khung table-responsive"><table class="table"><tr><th>Mã</th><th>Mô tả</th><th>Đã dùng</th><th>Hết hạn</th><th>Áp dụng</th><th></th></tr>
+<tr th:each="x : ${ds}"><td th:text="${x.maCode}"></td><td th:text="${x.moTa}"></td><td th:text="|${x.daDung}/${x.soLuong}|"></td><td th:text="${@dinhDang.ngay(x.ngayKetThuc)}"></td><td th:text="${x.hoatDong} ? &#39;Có&#39; : &#39;Không&#39;"></td>
+<td class="d-flex gap-1"><a class="btn btn-sm btn-outline-dark" th:href="@{/quantri/khuyenmai(sua=${x.id})}">Sửa</a><form th:action="@{/quantri/khuyenmai/{i}/xoa(i=${x.id})}" method="post" data-xacnhan="Xóa mã này?"><button class="btn btn-sm btn-outline-danger">Xóa</button></form></td></tr></table></div>
+</main>
+</div>
+<th:block th:replace="~{fragments/chung :: scriptQuanTri}"></th:block>
+</body>
+</html>

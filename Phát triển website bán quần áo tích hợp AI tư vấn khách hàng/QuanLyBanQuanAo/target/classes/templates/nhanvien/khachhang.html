@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/chung :: dau('Thông tin khách hàng')}"></head>
+<body class="nen-quantri">
+<div class="khung-quantri">
+<aside th:replace="~{fragments/chung :: sidebar}"></aside>
+<main>
+<h3>Thông tin khách hàng</h3>
+<div th:replace="~{fragments/chung :: thongbao}"></div>
+<div class="khung table-responsive"><table class="table"><tr><th>Email</th><th>Họ tên / SĐT</th><th>Ngày tạo</th></tr>
+<tr th:each="k : ${ds}"><td th:text="${k.email}"></td><td><form th:action="@{/nhanvien/khachhang/{id}(id=${k.id})}" method="post" class="d-flex gap-1"><input class="form-control" name="hoTen" th:value="${k.hoTen}" required/><input class="form-control" name="soDienThoai" th:value="${k.soDienThoai}" required/><button class="btn btn-sm btn-toi">Lưu</button></form></td><td th:text="${@dinhDang.ngay(k.ngayTao)}"></td></tr></table></div>
+</main>
+</div>
+<th:block th:replace="~{fragments/chung :: scriptQuanTri}"></th:block>
+
+</body>
+</html>

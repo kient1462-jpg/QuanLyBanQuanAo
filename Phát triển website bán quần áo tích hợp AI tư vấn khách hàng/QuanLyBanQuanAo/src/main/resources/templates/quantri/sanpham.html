@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/chung :: dau('Quản lý sản phẩm')}"></head>
+<body class="nen-quantri">
+<div class="khung-quantri">
+<aside th:replace="~{fragments/chung :: sidebar}"></aside>
+<main>
+<h3>Quản lý sản phẩm</h3>
+<div th:replace="~{fragments/chung :: thongbao}"></div>
+<a class="btn btn-toi mb-2" th:href="@{/quantri/sanpham/them}">+ Thêm sản phẩm</a><div class="khung table-responsive"><table class="table align-middle"><tr><th></th><th>Tên</th><th>Danh mục</th><th>Giá</th><th>Trạng thái</th><th></th></tr>
+<tr th:each="s : ${ds}"><td><img class="anh-bang" th:src="@{${s.anhChinh}}" alt=""/></td><td th:text="${s.tenSanPham}"></td><td th:text="${s.danhMuc.tenDanhMuc}"></td><td th:text="${@dinhDang.tien(s.giaThucTe)}"></td><td th:text="${s.hoatDong} ? &#39;Đang bán&#39; : &#39;Đã ẩn&#39;"></td>
+<td class="d-flex gap-1"><a class="btn btn-sm btn-outline-dark" th:href="@{/quantri/sanpham/{id}(id=${s.id})}">Sửa</a><form th:action="@{/quantri/sanpham/{id}/hienthi(id=${s.id})}" method="post"><button class="btn btn-sm btn-outline-secondary" th:text="${s.hoatDong} ? &#39;Ẩn&#39; : &#39;Hiện&#39;"></button></form><form th:action="@{/quantri/sanpham/{id}/xoa(id=${s.id})}" method="post" data-xacnhan="Xóa vĩnh viễn sản phẩm này?"><button class="btn btn-sm btn-outline-danger">Xóa</button></form></td></tr></table></div>
+</main>
+</div>
+<th:block th:replace="~{fragments/chung :: scriptQuanTri}"></th:block>
+
+</body>
+</html>

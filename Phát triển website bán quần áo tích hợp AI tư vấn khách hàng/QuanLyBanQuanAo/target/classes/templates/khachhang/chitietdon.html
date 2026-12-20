@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/chung :: dau('Theo dõi đơn hàng')}"></head>
+<body>
+<th:block th:replace="~{fragments/chung :: menu}"></th:block>
+<main class="container">
+<div th:replace="~{fragments/chung :: thongbao}"></div>
+<div th:replace="~{fragments/donhang :: thongTin(${don})}"></div>
+<form th:if="${don.trangThai.name() == &#39;CHO_XAC_NHAN&#39;}" th:action="@{/donmua/{id}/huy(id=${don.id})}" method="post" data-xacnhan="Bạn chắc chắn muốn hủy đơn?" class="mb-3"><button class="btn btn-outline-danger">Hủy đơn</button></form>
+<th:block th:if="${don.thanhToan.phuongThuc.name() == &#39;CHUYEN_KHOAN&#39; and don.trangThai.name() != &#39;DA_HUY&#39; and (don.thanhToan.trangThai.name() == &#39;CHUA_THANH_TOAN&#39; or don.thanhToan.trangThai.name() == &#39;CHO_XAC_NHAN&#39;)}">
+<div th:replace="~{fragments/thanhtoan :: khungQR(${don.tongThanhToan}, ${don.maDon})}"></div>
+<form th:action="@{/donmua/{id}/thanhtoan(id=${don.id})}" method="post" enctype="multipart/form-data" class="khung mb-3">
+<h5>Chuyển khoản xong? Gửi ảnh vào đây</h5>
+<th:block th:replace="~{fragments/thanhtoan :: truongChungTu}"></th:block></form>
+</th:block>
+<form th:if="${duocDoiTra}" th:action="@{/donmua/{id}/doitra(id=${don.id})}" method="post" class="khung" data-xacnhan="Gửi yêu cầu đổi trả?"><h5>Yêu cầu đổi trả</h5><select name="loaiYeuCau" class="form-select mb-2" aria-label="Loại yêu cầu"><option value="DOI">Đổi hàng</option><option value="TRA">Trả hàng, hoàn tiền</option></select><textarea name="lyDo" class="form-control mb-2" maxlength="1000" required placeholder="Lý do"></textarea><button class="btn btn-toi">Gửi yêu cầu</button></form>
+</main>
+<th:block th:replace="~{fragments/chung :: chan}"></th:block>
+
+</body>
+</html>

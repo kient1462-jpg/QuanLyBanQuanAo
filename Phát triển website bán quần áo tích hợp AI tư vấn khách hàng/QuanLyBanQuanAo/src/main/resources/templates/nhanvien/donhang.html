@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/chung :: dau('Quản lý đơn hàng')}"></head>
+<body class="nen-quantri">
+<div class="khung-quantri">
+<aside th:replace="~{fragments/chung :: sidebar}"></aside>
+<main>
+<h3>Quản lý đơn hàng</h3>
+<div th:replace="~{fragments/chung :: thongbao}"></div>
+<div class="mb-3 d-flex flex-wrap gap-2"><a class="btn btn-sm" th:classappend="${trangThai == null} ? btn-toi : btn-outline-dark" th:href="@{/nhanvien}">Tất cả</a>
+<a class="btn btn-sm" th:each="t : ${dsTrangThai}" th:classappend="${trangThai == t} ? btn-toi : btn-outline-dark" th:href="@{/nhanvien(trangThai=${t})}" th:text="${t.nhan}"></a></div>
+<div class="khung table-responsive"><table class="table table-hover"><tr><th>Mã đơn</th><th>Người nhận</th><th>Ngày</th><th>Tổng</th><th>Thanh toán</th><th>Trạng thái</th><th></th></tr>
+<tr th:each="d : ${trangDon.content}"><td th:text="${d.maDon}"></td><td th:text="${d.nguoiNhan}"></td><td th:text="${@dinhDang.ngay(d.ngayDat)}"></td><td th:text="${@dinhDang.tien(d.tongThanhToan)}"></td><td th:text="${d.thanhToan?.trangThai?.nhan}"></td><td th:text="${d.trangThai.nhan}"></td><td><a th:href="@{/nhanvien/donhang/{id}(id=${d.id})}">Xử lý</a></td></tr></table></div>
+<div class="mt-2"><a class="btn btn-sm btn-outline-dark" th:if="${trangDon.hasPrevious()}" th:href="@{/nhanvien(trang=${trangDon.number-1},trangThai=${trangThai})}">← Trước</a> <a class="btn btn-sm btn-outline-dark" th:if="${trangDon.hasNext()}" th:href="@{/nhanvien(trang=${trangDon.number+1},trangThai=${trangThai})}">Sau →</a></div>
+</main>
+</div>
+<th:block th:replace="~{fragments/chung :: scriptQuanTri}"></th:block>
+
+</body>
+</html>

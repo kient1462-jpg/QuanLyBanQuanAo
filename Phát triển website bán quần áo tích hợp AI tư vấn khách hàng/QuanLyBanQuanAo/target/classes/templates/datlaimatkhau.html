@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/chung :: dau('Đặt lại mật khẩu')}"></head>
+<body>
+<th:block th:replace="~{fragments/chung :: menu}"></th:block>
+<main class="container">
+<div th:replace="~{fragments/chung :: thongbao}"></div>
+<div class="hop-nho khung">
+<h3>Đặt mật khẩu mới</h3>
+<form th:action="@{/quenmatkhau/datlai}" method="post">
+  <input type="hidden" name="token" th:value="${token}"/>
+  <label class="form-label">Mật khẩu mới (từ 8 ký tự)</label>
+  <input class="form-control mb-2" type="password" name="matKhauMoi" minlength="8" maxlength="60" required autofocus autocomplete="new-password"/>
+  <label class="form-label">Nhập lại mật khẩu mới</label>
+  <input class="form-control mb-3" type="password" name="nhapLai" minlength="8" maxlength="60" required autocomplete="new-password"/>
+  <button class="btn btn-toi w-100">Đổi mật khẩu</button>
+</form></div>
+</main>
+<th:block th:replace="~{fragments/chung :: chan}"></th:block>
+
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/chung :: dau('Tra cứu đơn hàng')}"></head>
+<body>
+<th:block th:replace="~{fragments/chung :: menu}"></th:block>
+<main class="container">
+<div th:replace="~{fragments/chung :: thongbao}"></div>
+<div class="hop-nho khung"><h3>Tra cứu đơn hàng</h3>
+<form th:action="@{/tracuudon}" method="post"><input class="form-control mb-2" name="maDon" placeholder="Mã đơn (DH...)" required/><input class="form-control mb-2" name="soDienThoai" placeholder="Số điện thoại đặt hàng" required/><button class="btn btn-toi w-100">Tra cứu</button></form>
+<div th:if="${don}" class="mt-3"><h5 th:text="${don.maDon}"></h5><p>Trạng thái: <b th:text="${don.trangThai.nhan}"></b></p><p th:text="|Thanh toán: ${don.thanhToan.trangThai.nhan}|"></p><p th:text="|Tổng: ${@dinhDang.tien(don.tongThanhToan)}|"></p><p th:each="c : ${don.chiTiet}" th:text="|${c.tenSanPham} (${c.tenMau}/${c.tenKichThuoc}) × ${c.soLuong}|"></p>
+<th:block th:if="${don.thanhToan.phuongThuc.name() == &#39;CHUYEN_KHOAN&#39; and don.trangThai.name() != &#39;DA_HUY&#39; and (don.thanhToan.trangThai.name() == &#39;CHUA_THANH_TOAN&#39; or don.thanhToan.trangThai.name() == &#39;CHO_XAC_NHAN&#39;)}">
+<p th:if="${don.thanhToan.anhChungTu != null}" class="text-success">✔ Đã nhận ảnh chuyển khoản, đang chờ nhân viên xác nhận.</p>
+<div th:replace="~{fragments/thanhtoan :: khungQR(${don.tongThanhToan}, ${don.maDon})}"></div>
+<form th:action="@{/tracuudon/chungtu}" method="post" enctype="multipart/form-data">
+<input type="hidden" name="maDon" th:value="${don.maDon}"/><input type="hidden" name="soDienThoai" th:value="${don.soDienThoai}"/>
+<th:block th:replace="~{fragments/thanhtoan :: truongChungTu}"></th:block></form></th:block></div></div>
+</main>
+<th:block th:replace="~{fragments/chung :: chan}"></th:block>
+
+</body>
+</html>

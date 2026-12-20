@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/chung :: dau('Thông tin sản phẩm')}"></head>
+<body class="nen-quantri">
+<div class="khung-quantri">
+<aside th:replace="~{fragments/chung :: sidebar}"></aside>
+<main>
+<h3>Thông tin sản phẩm</h3>
+<div th:replace="~{fragments/chung :: thongbao}"></div>
+<form class="khung" th:action="@{/quantri/sanpham}" th:object="${form}" method="post"><input type="hidden" th:field="*{id}"/>
+<label class="form-label">Tên sản phẩm</label><input type="text" class="form-control" th:field="*{tenSanPham}"/><div class="text-danger mb-2 small" th:errors="*{tenSanPham}"></div>
+<label class="form-label">Mô tả</label><textarea class="form-control mb-2" th:field="*{moTa}"></textarea>
+<div class="row g-2"><div class="col-md-6"><label>Danh mục</label><select class="form-select" th:field="*{danhMucId}"><option th:each="d : ${dsDanhMuc}" th:value="${d.id}" th:text="${d.tenDanhMuc}"></option></select></div><div class="col-md-6"><label>Thương hiệu</label><select class="form-select" th:field="*{thuongHieuId}"><option th:each="t : ${dsThuongHieu}" th:value="${t.id}" th:text="${t.tenThuongHieu}"></option></select></div>
+<div class="col-md-6"><label>Giới tính</label><select class="form-select" th:field="*{gioiTinh}"><option value="UNISEX">Unisex</option><option value="NAM">Nam</option><option value="NU">Nữ</option></select></div><div class="col-md-6"><label>Form dáng</label><select class="form-select" th:field="*{formDang}"><option value="VUA">Vừa</option><option value="OM">Ôm</option><option value="RONG">Rộng</option></select></div>
+<div class="col-md-4"><label class="form-label">Phong cách (cách nhau dấu phẩy)</label><input type="text" class="form-control" th:field="*{phongCach}"/><div class="text-danger mb-2 small" th:errors="*{phongCach}"></div></div><div class="col-md-4"><label class="form-label">Hoàn cảnh (đi làm, đi chơi...)</label><input type="text" class="form-control" th:field="*{hoanCanh}"/><div class="text-danger mb-2 small" th:errors="*{hoanCanh}"></div></div><div class="col-md-4"><label class="form-label">Chất liệu</label><input type="text" class="form-control" th:field="*{chatLieu}"/><div class="text-danger mb-2 small" th:errors="*{chatLieu}"></div></div>
+<div class="col-md-6"><label class="form-label">Giá bán</label><input type="number" class="form-control" th:field="*{giaBan}"/><div class="text-danger mb-2 small" th:errors="*{giaBan}"></div></div><div class="col-md-6"><label class="form-label">Giá khuyến mãi</label><input type="number" class="form-control" th:field="*{giaKhuyenMai}"/><div class="text-danger mb-2 small" th:errors="*{giaKhuyenMai}"></div></div></div>
+<label class="me-3"><input type="checkbox" th:field="*{noiBat}"/> Nổi bật</label><label><input type="checkbox" th:field="*{hoatDong}"/> Đang bán</label><br/><button class="btn btn-toi mt-2">Lưu sản phẩm</button></form>
+<th:block th:if="${form.id != null}">
+<div class="khung mt-3"><h5>Hình ảnh</h5><div class="d-flex flex-wrap gap-3"><div th:each="a : ${dsAnh}" class="text-center"><img class="anh-qt" th:src="@{${a.duongDan}}" alt=""/><div th:if="${a.laAnhChinh}"><small>Ảnh chính</small></div>
+<form th:action="@{/quantri/sanpham/{id}/anh/{a}/chinh(id=${form.id},a=${a.id})}" method="post"><button class="btn btn-sm btn-link">Đặt chính</button></form><form th:action="@{/quantri/sanpham/{id}/anh/{a}/xoa(id=${form.id},a=${a.id})}" method="post" data-xacnhan="Xóa ảnh?"><button class="btn btn-sm btn-link text-danger">Xóa</button></form></div></div>
+<form th:action="@{/quantri/sanpham/{id}/anh(id=${form.id})}" method="post" enctype="multipart/form-data" class="d-flex gap-2 mt-2"><input type="file" name="anh" accept="image/jpeg,image/png" class="form-control" required/><button class="btn btn-toi">Tải ảnh</button></form></div>
+<div class="khung mt-3"><h5>Phân loại (màu, size, tồn kho)</h5><form th:action="@{/quantri/sanpham/{id}/bienthe(id=${form.id})}" method="post" class="d-flex flex-wrap gap-2 mb-2"><select name="mauId" class="form-select w-auto" aria-label="Màu"><option th:each="c : ${dsMau}" th:value="${c.id}" th:text="${c.tenMau}"></option></select><select name="kichThuocId" class="form-select w-auto" aria-label="Size"><option th:each="k : ${dsSize}" th:value="${k.id}" th:text="${k.tenKichThuoc}"></option></select><input type="number" name="tonDau" min="0" value="0" class="form-control w-auto" aria-label="Tồn đầu"/><button class="btn btn-toi">Thêm phân loại</button></form>
+<table class="table table-sm"><tr th:each="b : ${dsBienThe}"><td th:text="${b.maSKU}"></td><td th:text="|${b.mauSac.tenMau} / ${b.kichThuoc.tenKichThuoc}|"></td><td th:text="|Tồn ${b.soLuongTon}|"></td><td><form th:action="@{/quantri/sanpham/{id}/bienthe/{b}(id=${form.id},b=${b.id})}" method="post"><button class="btn btn-sm btn-outline-dark" th:text="${b.hoatDong} ? &#39;Ngừng bán&#39; : &#39;Bán lại&#39;"></button></form></td></tr></table></div></th:block>
+</main>
+</div>
+<th:block th:replace="~{fragments/chung :: scriptQuanTri}"></th:block>
+
+</body>
+</html>

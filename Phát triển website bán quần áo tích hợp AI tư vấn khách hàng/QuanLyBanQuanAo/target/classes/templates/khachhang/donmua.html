@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/chung :: dau('Lịch sử mua hàng')}"></head>
+<body>
+<th:block th:replace="~{fragments/chung :: menu}"></th:block>
+<main class="container">
+<div th:replace="~{fragments/chung :: thongbao}"></div>
+<h2>Đơn mua của tôi</h2>
+<div class="table-responsive"><table class="table"><tr><th>Mã đơn</th><th>Ngày đặt</th><th>Tổng tiền</th><th>Trạng thái</th><th></th></tr>
+<tr th:each="d : ${ds}"><td th:text="${d.maDon}"></td><td th:text="${@dinhDang.ngay(d.ngayDat)}"></td><td th:text="${@dinhDang.tien(d.tongThanhToan)}"></td><td><span class="badge bg-secondary" th:text="${d.trangThai.nhan}"></span></td><td><a th:href="@{/donmua/{id}(id=${d.id})}">Theo dõi</a></td></tr></table></div>
+<p th:if="${ds.empty}">Bạn chưa có đơn hàng.</p>
+<h4 th:if="${!dsDoiTra.empty}">Yêu cầu đổi trả</h4>
+<div class="khung mb-2" th:each="y : ${dsDoiTra}"><b th:text="|${y.donHang.maDon} · ${y.loaiYeuCau == &#39;DOI&#39; ? &#39;Đổi&#39; : &#39;Trả&#39;} · ${y.trangThai.nhan}|"></b><div th:text="${y.lyDo}"></div><div th:if="${y.phanHoi != null and y.phanHoi != &#39;&#39;}" th:text="|Phản hồi: ${y.phanHoi}|"></div></div>
+</main>
+<th:block th:replace="~{fragments/chung :: chan}"></th:block>
+
+</body>
+</html>

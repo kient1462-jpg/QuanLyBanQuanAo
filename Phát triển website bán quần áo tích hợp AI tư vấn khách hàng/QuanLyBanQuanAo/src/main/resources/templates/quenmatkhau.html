@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/chung :: dau('Quên mật khẩu')}"></head>
+<body>
+<th:block th:replace="~{fragments/chung :: menu}"></th:block>
+<main class="container">
+<div th:replace="~{fragments/chung :: thongbao}"></div>
+<div class="hop-nho khung">
+<h3>Quên mật khẩu</h3>
+<p class="text-muted">Nhập email đã đăng ký, chúng tôi sẽ gửi liên kết để bạn đặt mật khẩu mới.</p>
+<div class="alert alert-warning" th:if="${lienKetThu}">
+  <b>[Chế độ chạy thử]</b> Bấm để đặt mật khẩu mới:<br/>
+  <a th:href="${lienKetThu}">Đặt lại mật khẩu</a>
+</div>
+<form th:action="@{/quenmatkhau}" method="post">
+  <input class="form-control mb-3" type="email" name="email" placeholder="Email" maxlength="150" required autofocus/>
+  <button class="btn btn-toi w-100">Gửi liên kết đặt lại mật khẩu</button>
+</form>
+<p class="mt-3"><a th:href="@{/dangnhap}">← Quay lại đăng nhập</a></p></div>
+</main>
+<th:block th:replace="~{fragments/chung :: chan}"></th:block>
+
+</body>
+</html>

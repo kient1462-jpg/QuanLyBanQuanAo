@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/chung :: dau('Đặt hàng thành công')}"></head>
+<body>
+<th:block th:replace="~{fragments/chung :: menu}"></th:block>
+<main class="container">
+<div th:replace="~{fragments/chung :: thongbao}"></div>
+<div class="khung hop-nho text-center"><h2>🎉 Đặt hàng thành công</h2>
+<p>Mã đơn của bạn: <b th:text="${don.maDon}"></b></p><p>Tổng thanh toán: <b th:text="${@dinhDang.tien(don.tongThanhToan)}"></b></p>
+<th:block th:if="${don.thanhToan.phuongThuc.name() == &#39;CHUYEN_KHOAN&#39;}">
+<div th:replace="~{fragments/thanhtoan :: khungQR(${don.tongThanhToan}, ${don.maDon})}"></div>
+<p th:if="${don.thanhToan.anhChungTu != null}" class="text-success">✔ Đã nhận ảnh chuyển khoản của bạn, vui lòng chờ nhân viên xác nhận.</p>
+<form th:if="${don.thanhToan.trangThai.name() == &#39;CHUA_THANH_TOAN&#39; or don.thanhToan.trangThai.name() == &#39;CHO_XAC_NHAN&#39;}" th:action="@{/dathang/thanhcong/{ma}/chungtu(ma=${don.maDon})}" method="post" enctype="multipart/form-data" class="text-start mb-3">
+<h6 th:text="${don.thanhToan.anhChungTu == null} ? &#39;Chuyển khoản xong? Gửi ảnh vào đây&#39; : &#39;Gửi lại ảnh khác (nếu cần)&#39;"></h6>
+<th:block th:replace="~{fragments/thanhtoan :: truongChungTu}"></th:block></form>
+</th:block>
+<p sec:authorize="isAnonymous()">Hãy lưu mã đơn. Dùng mã đơn và số điện thoại để tra cứu.</p>
+<a sec:authorize="isAuthenticated()" class="btn btn-toi" th:href="@{/donmua/{id}(id=${don.id})}">Xem đơn hàng</a> <a class="btn btn-outline-dark" th:href="@{/sanpham}">Tiếp tục mua</a></div>
+</main>
+<th:block th:replace="~{fragments/chung :: chan}"></th:block>
+
+</body>
+</html>

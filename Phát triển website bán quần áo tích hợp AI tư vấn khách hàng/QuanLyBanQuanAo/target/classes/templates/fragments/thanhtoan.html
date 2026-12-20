@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div th:fragment="khungQR(soTien, maDon)" class="khung text-center mb-3">
+  <h5>Quét mã QR để chuyển khoản</h5>
+  <img class="anh-qr" th:src="@{${@cauHinhThanhToan.qr}}" alt="Mã QR thanh toán của shop"/>
+  <p class="mb-1"><b th:text="${@cauHinhThanhToan.nganHang}"></b></p>
+  <p class="mb-1">Số tài khoản: <b th:text="${@cauHinhThanhToan.soTaiKhoan}"></b></p>
+  <p class="mb-1">Chủ tài khoản: <b th:text="${@cauHinhThanhToan.chuTaiKhoan}"></b></p>
+  <p class="mb-1" th:if="${soTien != null}">Số tiền: <b class="gia" th:text="${@dinhDang.tien(soTien)}"></b></p>
+  <p class="mb-0">Nội dung chuyển khoản: <b th:text="${maDon != null} ? ${maDon} : 'mã đơn (hiện sau khi đặt hàng)'"></b></p>
+</div>
+
+<th:block th:fragment="truongChungTu">
+  <label class="form-label">Ảnh chụp màn hình chuyển khoản (JPG/PNG, tối đa 5MB)</label>
+  <input type="file" name="anh" class="form-control mb-2" accept="image/png,image/jpeg" required/>
+  <input type="text" name="maGiaoDich" class="form-control mb-2" placeholder="Mã giao dịch ngân hàng (không bắt buộc)" maxlength="100"/>
+  <button class="btn btn-toi">Gửi ảnh chuyển khoản</button>
+</th:block>
+</body>
+</html>

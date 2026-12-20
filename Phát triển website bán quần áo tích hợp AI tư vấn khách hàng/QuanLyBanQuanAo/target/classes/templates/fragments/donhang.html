@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="thongTin(don)" class="khung mb-3">
+  <h4 th:text="${don.maDon}"></h4>
+  <p>Trạng thái: <b th:text="${don.trangThai.nhan}"></b> · Đặt lúc <span th:text="${@dinhDang.ngay(don.ngayDat)}"></span></p>
+  <p th:text="|Người nhận: ${don.nguoiNhan} · ${don.soDienThoai}|"></p>
+  <p th:text="|Địa chỉ: ${don.diaChiGiao}|"></p>
+  <p th:if="${don.ghiChu != null and don.ghiChu != ''}" th:text="|Ghi chú: ${don.ghiChu}|"></p>
+  <div class="table-responsive"><table class="table"><tr><th>Sản phẩm</th><th>Phân loại</th><th>Đơn giá</th><th>SL</th><th>Thành tiền</th></tr>
+    <tr th:each="c : ${don.chiTiet}"><td th:text="${c.tenSanPham}"></td><td th:text="|${c.tenMau} / ${c.tenKichThuoc}|"></td><td th:text="${@dinhDang.tien(c.donGia)}"></td><td th:text="${c.soLuong}"></td><td th:text="${@dinhDang.tien(c.thanhTien)}"></td></tr></table></div>
+  <p th:text="|Tiền hàng ${@dinhDang.tien(don.tongTienHang)} + vận chuyển ${@dinhDang.tien(don.phiVanChuyen)} - giảm ${@dinhDang.tien(don.tienGiam)}|"></p>
+  <p class="gia" th:text="|Tổng thanh toán: ${@dinhDang.tien(don.tongThanhToan)}|"></p>
+  <p th:if="${don.thanhToan != null}" th:text="|Thanh toán: ${don.thanhToan.phuongThuc.nhan} · ${don.thanhToan.trangThai.nhan} ${don.thanhToan.maGiaoDich != null ? '· Mã GD: ' + don.thanhToan.maGiaoDich : ''}|"></p>
+  <div th:if="${don.thanhToan != null and don.thanhToan.anhChungTu != null}" class="mb-2">
+    <p class="mb-1">Ảnh chuyển khoản khách gửi:</p>
+    <a th:href="@{/chungtu/{id}(id=${don.id})}" target="_blank" rel="noopener"><img class="anh-chung-tu" th:src="@{/chungtu/{id}(id=${don.id})}" alt="Ảnh chứng từ chuyển khoản"/></a>
+  </div>
+  <p th:if="${don.vanChuyen != null and don.vanChuyen.ngayGui != null}" th:text="|Vận chuyển: ${don.vanChuyen.donViVanChuyen} ${don.vanChuyen.maVanDon ?: ''} · Gửi ${@dinhDang.ngay(don.vanChuyen.ngayGui)} · Dự kiến ${@dinhDang.ngay(don.vanChuyen.ngayGiaoDuKien)}|"></p>
+  <p th:if="${don.vanChuyen != null and don.vanChuyen.ngayGiaoThucTe != null}" th:text="|Đã giao lúc ${@dinhDang.ngay(don.vanChuyen.ngayGiaoThucTe)}|"></p>
+</div>
+</body>
+</html>

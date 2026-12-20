@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/chung :: dau('Phản hồi khách hàng')}"></head>
+<body class="nen-quantri">
+<div class="khung-quantri">
+<aside th:replace="~{fragments/chung :: sidebar}"></aside>
+<main>
+<h3>Phản hồi khách hàng</h3>
+<div th:replace="~{fragments/chung :: thongbao}"></div>
+<div class="khung mb-3"><b>Tóm tắt</b><div class="giu-dong" th:text="${yc.tomTat}"></div><p class="mt-2" th:text="|Trạng thái: ${yc.trangThai.nhan}|"></p></div>
+<div id="dsTin" class="khung hoi-thoai" th:fragment="dsTin" th:attr="data-url=@{/nhanvien/hotro/{id}/tinnhan(id=${yc?.id})}"><div th:each="t : ${tinNhan}" th:class="|tin ${t.nguoiGui}|"><small th:text="|${t.nguoiGui} · ${@dinhDang.ngay(t.ngayGui)}|"></small><div class="giu-dong" th:text="${t.noiDung}"></div></div></div>
+<form th:if="${yc.trangThai.name() == &#39;MOI&#39;}" th:action="@{/nhanvien/hotro/{id}/tiepnhan(id=${yc.id})}" method="post" class="mt-3"><button class="btn btn-toi">Tiếp nhận hội thoại</button></form>
+<div th:if="${yc.trangThai.name() == &#39;DANG_XU_LY&#39;}" class="mt-3"><form th:action="@{/nhanvien/hotro/{id}/phanhoi(id=${yc.id})}" method="post"><textarea name="noiDung" class="form-control mb-2" maxlength="2000" required placeholder="Nhập phản hồi cho khách"></textarea><button class="btn btn-toi">Gửi phản hồi</button></form>
+<form th:action="@{/nhanvien/hotro/{id}/dong(id=${yc.id})}" method="post" data-xacnhan="Đóng yêu cầu hỗ trợ này?" class="mt-2"><button class="btn btn-outline-danger">Kết thúc hỗ trợ</button></form></div>
+</main>
+</div>
+<th:block th:replace="~{fragments/chung :: scriptQuanTri}"></th:block>
+<script>
+const hop = document.getElementById("dsTin");
+if (hop) { const url = hop.dataset.url; setInterval(async () => { const r = await fetch(url); if (!r.ok || r.redirected) return; const d = document.createElement("div"); d.innerHTML = await r.text(); const moi = d.querySelector("#dsTin"); if (moi) document.getElementById("dsTin").innerHTML = moi.innerHTML; }, 5000); }
+</script>
+</body>
+</html>

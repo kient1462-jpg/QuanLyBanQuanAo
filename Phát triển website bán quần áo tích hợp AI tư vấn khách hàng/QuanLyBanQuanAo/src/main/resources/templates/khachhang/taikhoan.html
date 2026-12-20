@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/chung :: dau('Tài khoản')}"></head>
+<body>
+<th:block th:replace="~{fragments/chung :: menu}"></th:block>
+<main class="container">
+<div th:replace="~{fragments/chung :: thongbao}"></div>
+<div class="row g-4">
+<div class="col-lg-5">
+<form class="khung mb-3" th:action="@{/taikhoan/hoso}" method="post"><h5>Thông tin cá nhân</h5>
+<p th:text="${nd.email}"></p><input class="form-control mb-2" name="hoTen" th:value="${nd.hoTen}" required maxlength="100" placeholder="Họ tên"/><input class="form-control mb-2" name="soDienThoai" th:value="${nd.soDienThoai}" pattern="0\d{9}" required placeholder="Số điện thoại"/>
+<select class="form-select mb-2" name="gioiTinh" aria-label="Giới tính"><option value="">Giới tính</option><option value="NAM" th:selected="${nd.gioiTinh==&#39;NAM&#39;}">Nam</option><option value="NU" th:selected="${nd.gioiTinh==&#39;NU&#39;}">Nữ</option><option value="KHAC" th:selected="${nd.gioiTinh==&#39;KHAC&#39;}">Khác</option></select><button class="btn btn-toi">Lưu</button></form>
+<form class="khung" th:action="@{/taikhoan/matkhau}" method="post"><h5>Đổi mật khẩu</h5><input type="password" class="form-control mb-2" name="matKhauCu" placeholder="Mật khẩu hiện tại" required/><input type="password" class="form-control mb-2" name="matKhauMoi" minlength="8" placeholder="Mật khẩu mới" required/><input type="password" class="form-control mb-2" name="nhapLai" placeholder="Nhập lại mật khẩu mới" required/><button class="btn btn-toi">Đổi mật khẩu</button></form>
+</div>
+<div class="col-lg-7"><h5>Địa chỉ giao hàng</h5>
+<div class="khung mb-2" th:each="a : ${dsDiaChi}"><b th:text="|${a.nguoiNhan} · ${a.soDienThoai}|"></b> <span class="badge bg-success" th:if="${a.macDinh}">Mặc định</span><div th:text="${a.dayDu}"></div>
+<div class="d-flex gap-2 mt-2"><a class="btn btn-sm btn-outline-dark" th:href="@{/taikhoan(suaDiaChi=${a.id})}">Sửa</a><form th:action="@{/taikhoan/diachi/{id}/xoa(id=${a.id})}" method="post" data-xacnhan="Xóa địa chỉ này?"><button class="btn btn-sm btn-outline-danger">Xóa</button></form></div></div>
+<form class="khung" th:action="@{/taikhoan/diachi}" th:object="${dc}" method="post"><h6 th:text="*{id == null} ? &#39;Thêm địa chỉ&#39; : &#39;Sửa địa chỉ&#39;"></h6><input type="hidden" th:field="*{id}"/>
+<input class="form-control mb-2" th:field="*{nguoiNhan}" placeholder="Người nhận" required/><input class="form-control mb-2" th:field="*{soDienThoai}" placeholder="Số điện thoại" required/><input class="form-control mb-2" th:field="*{diaChiChiTiet}" placeholder="Số nhà, đường" required/><input class="form-control mb-2" th:field="*{phuongXa}" placeholder="Phường/xã" required/><input class="form-control mb-2" th:field="*{tinhThanh}" placeholder="Tỉnh/thành phố" required/>
+<label class="d-block mb-2"><input type="checkbox" th:field="*{macDinh}"/> Đặt làm mặc định</label><button class="btn btn-toi">Lưu địa chỉ</button></form></div></div>
+</main>
+<th:block th:replace="~{fragments/chung :: chan}"></th:block>
+
+</body>
+</html>

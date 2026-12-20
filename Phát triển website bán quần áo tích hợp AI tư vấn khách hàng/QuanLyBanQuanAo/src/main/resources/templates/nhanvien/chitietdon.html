@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/chung :: dau('Xử lý đơn hàng')}"></head>
+<body class="nen-quantri">
+<div class="khung-quantri">
+<aside th:replace="~{fragments/chung :: sidebar}"></aside>
+<main>
+<h3>Xử lý đơn hàng</h3>
+<div th:replace="~{fragments/chung :: thongbao}"></div>
+<div th:replace="~{fragments/donhang :: thongTin(${don})}"></div>
+<div th:if="${don.trangThai.name() == &#39;DA_HUY&#39; and don.thanhToan.phuongThuc.name() == &#39;CHUYEN_KHOAN&#39; and don.thanhToan.anhChungTu != null and don.thanhToan.trangThai.name() == &#39;DA_HUY&#39;}" class="alert alert-warning">Đơn đã hủy nhưng khách từng gửi ảnh chuyển khoản mà chưa được xác nhận nhận tiền. Hãy kiểm tra tài khoản ngân hàng; nếu đã nhận tiền, hoàn lại cho khách theo ảnh chứng từ ở trên.</div>
+<div class="d-flex flex-wrap gap-2">
+<form th:if="${don.trangThai.truoc != null}" th:action="@{/nhanvien/donhang/{id}/trangthai(id=${don.id})}" method="post" data-xacnhan="Quay lại trạng thái trước của đơn?" class="khung">
+<input type="hidden" name="moi" th:value="${don.trangThai.truoc}"/>
+<button class="btn btn-outline-secondary" th:text="|← Quay lại: ${don.trangThai.truoc.nhan}|"></button></form>
+<form th:each="t : ${don.trangThai.tiepTheo}" th:action="@{/nhanvien/donhang/{id}/trangthai(id=${don.id})}" method="post" data-xacnhan="Xác nhận cập nhật trạng thái đơn?" class="khung">
+<input type="hidden" name="moi" th:value="${t}"/>
+<div th:if="${t.name() == &#39;DANG_GIAO&#39;}"><input name="donVi" class="form-control mb-1" placeholder="Đơn vị vận chuyển" maxlength="100"/><input name="maVanDon" class="form-control mb-1" placeholder="Mã vận đơn" maxlength="50"/></div>
+<button class="btn" th:classappend="${t.name() == &#39;DA_HUY&#39;} ? btn-outline-danger : btn-toi" th:text="|Chuyển: ${t.nhan}|"></button></form>
+<form th:if="${don.thanhToan.trangThai.name() == &#39;CHO_HOAN_TIEN&#39; or (don.thanhToan.phuongThuc.name() == &#39;CHUYEN_KHOAN&#39; and don.trangThai.name() != &#39;DA_HUY&#39; and (don.thanhToan.trangThai.name() == &#39;CHUA_THANH_TOAN&#39; or don.thanhToan.trangThai.name() == &#39;CHO_XAC_NHAN&#39;))}" th:action="@{/nhanvien/donhang/{id}/xacnhantien(id=${don.id})}" method="post" data-xacnhan="Bạn đã kiểm tra tài khoản ngân hàng?" class="khung">
+<button class="btn btn-success" th:text="${don.thanhToan.trangThai.name() == &#39;CHO_HOAN_TIEN&#39;} ? &#39;Xác nhận đã hoàn tiền&#39; : &#39;Xác nhận đã nhận tiền&#39;"></button></form></div>
+</main>
+</div>
+<th:block th:replace="~{fragments/chung :: scriptQuanTri}"></th:block>
+
+</body>
+</html>

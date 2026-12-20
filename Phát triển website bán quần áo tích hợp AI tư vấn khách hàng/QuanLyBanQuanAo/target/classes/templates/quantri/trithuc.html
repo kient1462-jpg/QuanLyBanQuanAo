@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/chung :: dau('Dữ liệu tri thức Chatbot AI')}"></head>
+<body class="nen-quantri">
+<div class="khung-quantri">
+<aside th:replace="~{fragments/chung :: sidebar}"></aside>
+<main>
+<h3>Dữ liệu tri thức Chatbot AI</h3>
+<div th:replace="~{fragments/chung :: thongbao}"></div>
+<form class="khung mb-3" th:action="@{/quantri/trithuc}" th:object="${tt}" method="post">
+<h5 th:text="*{id == null} ? &#39;Thêm tri thức&#39; : &#39;Sửa tri thức&#39;"></h5><input type="hidden" th:field="*{id}"/>
+<select class="form-select mb-2" th:field="*{loaiDuLieu}"><option value="FAQ">Câu hỏi thường gặp</option><option value="CHINH_SACH">Chính sách bán hàng</option><option value="TU_VAN">Nội dung tư vấn</option></select>
+<input class="form-control mb-2" th:field="*{tieuDe}" placeholder="Tiêu đề / câu hỏi" required maxlength="200"/>
+<textarea class="form-control mb-2" rows="4" th:field="*{noiDung}" placeholder="Nội dung trả lời" required maxlength="4000"></textarea>
+<input class="form-control mb-2" th:field="*{tuKhoa}" placeholder="Từ khóa, cách nhau bằng dấu phẩy (ví dụ: ship, phí vận chuyển)" required maxlength="500"/>
+<label class="d-block mb-2"><input type="checkbox" th:field="*{hoatDong}"/> Chatbot được dùng</label>
+<button class="btn btn-toi">Lưu</button> <a class="btn btn-link" th:href="@{/quantri/trithuc}">Làm mới</a></form>
+<div class="khung mb-2" th:each="x : ${ds}"><b th:text="|[${x.loaiDuLieu}] ${x.tieuDe}|"></b> <span class="badge bg-secondary" th:unless="${x.hoatDong}">Đang tắt</span><div class="giu-dong" th:text="${x.noiDung}"></div><small th:text="|Từ khóa: ${x.tuKhoa}|"></small>
+<div class="d-flex gap-1 mt-2"><a class="btn btn-sm btn-outline-dark" th:href="@{/quantri/trithuc(sua=${x.id})}">Sửa</a><form th:action="@{/quantri/trithuc/{i}/xoa(i=${x.id})}" method="post" data-xacnhan="Xóa tri thức này?"><button class="btn btn-sm btn-outline-danger">Xóa</button></form></div></div>
+</main>
+</div>
+<th:block th:replace="~{fragments/chung :: scriptQuanTri}"></th:block>
+</body>
+</html>
